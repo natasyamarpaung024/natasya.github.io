@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yesaya ❤️ Natasya</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Tambahan dikit biar visualnya lebih oke kalau CSS belum ke-load sempurna */
+    body { background-color: #fff5f5; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    .screen { display: none; text-align: center; padding: 20px; transition: all 0.5s ease; }
+    .active { display: block; }
+    .photo { max-width: 80%; border-radius: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); margin: 15px 0; }
+    button { padding: 10px 20px; border: none; background: #ff4d6d; color: white; border-radius: 20px; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+<audio id="music" loop>
+  <source src="jatuh_suka.mp3" type="audio/mpeg">
+</audio>
+
+<div class="screen active">
+  <h1>Halo, Yesaya si balga ate ate! ❤️</h1>
+  <p class="typing">
+    Katanya jatuh cinta itu biasa,<br>
+    tapi jatuh ke kamu kok rasanya kayak kesandung tapi nggak mau bangun lagi? 🤍
+  </p>
+  <button onclick="startLove()">💖 Klik pelan-pelan ya (Hati-hati Baper) 💖</button>
+</div>
+
+<div class="screen">
+  <h2>🙈 Jujur Ya...</h2>
+  <p>
+    Awalnya aku kira aku kena anemia,<br>
+    soalnya tiap liat kamu, kepalaku langsung pusing...<br><br>
+    <strong>Pusing mikirin gimana caranya dapetin hati kamu!</strong> 😂
+  </p>
+  <button onclick="nextScreen()">Lanjut? 👉</button>
+</div>
+
+<div class="screen">
+  <h2>✨ Keajaiban Dunia</h2>
+  <p>
+    Aku nggak pernah niat jatuh cinta,<br>
+    tapi kamu datang membawa senyum yang ilegal cantiknya,<br>
+    eh aku jatuh… jauh banget sampai lupa jalan pulang.
+  </p>
+  <button onclick="nextScreen()">Liat Bukti? 📸</button>
+</div>
+
+<div class="screen">
+  <h2>📸 Ini Kita</h2>
+  <img src="foto1.jpg" class="photo" alt="Foto Kita">
+  <p>
+    Dulu cita-citaku jadi astronot,<br>
+    tapi sekarang berubah jadi <strong>"Antarnat"</strong>...<br>
+    Antar Natasya ke masa depan yang bahagia. 🤪
+  </p>
+  <button onclick="nextScreen()">Slide Lagi 🌷</button>
+</div>
+
+<div class="screen">
+  <h2>🤍 Kok Bisa Sih?</h2>
+  <img src="foto2.jpg" class="photo" alt="Foto Cantik">
+  <p>
+    Kok bisa ya, satu orang doang<br>
+    bikin dunia aku yang berantakan jadi lebih rapi?<br>
+    Kamu itu kayak <em>Wi-Fi</em>, nggak kelihatan tapi nyambung terus ke hati.
+  </p>
+  <button onclick="nextScreen()">Hehe.. lanjut 👉</button>
+</div>
+
+<div class="screen">
+  <h2>😌 Definisi Nyaman</h2>
+  <img src="foto3.jpg" class="photo" alt="Foto Nyaman">
+  <p>
+    Sama kamu tuh bukan cuma senang,<br>
+    tapi tenang. Rasanya kayak nemu charger pas baterai HP sisa 1%.<br>
+    Pas banget!
+  </p>
+  <button onclick="nextScreen()">Lagi? 💞</button>
+</div>
+
+<div class="screen">
+  <h2>💞 Lucu Ya Kita</h2>
+  <img src="foto4.jpg" class="photo" alt="Foto Lucu">
+  <p>
+    Kita emang nggak sempurna,<br>
+    kadang receh, kadang berantem nggak jelas.<br>
+    Tapi kalau nggak sama kamu, dunia kayak nasi goreng tanpa kerupuk.<br>
+    <strong>Sepi!</strong>
+  </p>
+  <button onclick="nextScreen()">Satu Lagi... 🌷</button>
+</div>
+
+<div class="screen">
+  <h2>📖 Ayat Kesayangan</h2>
+  <p style="font-style: italic; font-size: 1.2em;">
+    “Aku bersyukur kepada Allahku<br>
+    setiap kali aku mengingat engkau”
+  </p>
+  <span style="font-weight: bold;">— Filipi 1:3</span>
+  <p><br>Makasih ya udah lahir ke dunia ini.</p>
+  <button onclick="nextScreen()">Terakhir.. ❤️</button>
+</div>
+
+<div class="screen">
+  <h2>💍 Janji Bucin</h2>
+  <p>
+    Aku nggak janji bisa kasih dunia,<br>
+    tapi aku janji bakal nemenin kamu ngadepin dunia.<br><br>
+    I love you more than I love Nasi Padang, Natasya! 🤍
+  </p>
+  <hr style="width: 50%; border: 1px solid #ff4d6d;">
+  <h3>Yesaya & Natasya 🤍</h3>
+  <p><small>P.S: Kalau kamu senyum baca ini, berarti misiku berhasil!</small></p>
+</div>
+
+<div class="hearts"></div>
+<div class="sparkles"></div>
+
+<script>
+  // Script sederhana untuk navigasi screen jika belum ada di script.js
+  let current = 0;
+  const screens = document.querySelectorAll('.screen');
+  const music = document.getElementById('music');
+
+  function startLove() {
+    music.play();
+    nextScreen();
+  }
+
+  function nextScreen() {
+    screens[current].classList.remove('active');
+    current++;
+    if (current < screens.length) {
+      screens[current].classList.add('active');
+    } else {
+      current = 0; // Reset ke awal jika mau loop
+      screens[current].classList.add('active');
+    }
+  }
+</script>
+<script src="script.js"></script>
+</body>
+</html>

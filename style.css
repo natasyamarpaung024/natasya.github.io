@@ -1,0 +1,158 @@
+body {
+  margin: 0;
+  height: 100vh;
+  /* Warna pink romantis yang lebih soft */
+  background: linear-gradient(135deg, #ff7eb3, #ff758c, #ffd6e8);
+  background-size: 400% 400%;
+  animation: gradientBG 10s ease infinite;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  overflow: hidden;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.screen {
+  display: none;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  padding: 20px;
+  box-sizing: border-box;
+  animation: fadeUp 1.2s ease-out;
+}
+
+.screen.active {
+  display: block;
+}
+
+h1, h2 {
+  font-size: 1.8rem;
+  text-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  margin-bottom: 20px;
+  animation: float 3s ease-in-out infinite;
+}
+
+p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 10px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Button Glassmorphism Style */
+button {
+  margin-top: 25px;
+  padding: 12px 30px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.25);
+  color: white;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 8px 32px rgba(255, 105, 135, 0.3);
+}
+
+/* Typing Effect Fix */
+.typing {
+  display: inline-block;
+  overflow: hidden;
+  white-space: normal; /* Biar teks bisa turun ke bawah kalau panjang */
+  margin: auto;
+  border-right: 3px solid white;
+  animation: typing 3s steps(40, end), blink .8s infinite;
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+/* Photo Styling */
+.photo {
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 20px;
+  border: 5px solid rgba(255, 255, 255, 0.3);
+  margin: 15px auto;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+  animation: zoomFloat 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes zoomFloat {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+/* Hearts & Sparkles Positioning */
+.hearts, .sparkles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.hearts span {
+  position: absolute;
+  bottom: -50px;
+  animation: heartFloat 6s linear infinite;
+}
+
+@keyframes heartFloat {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.8; }
+  100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+}
+
+.sparkles span {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #fff;
+  animation: sparkleAnim 4s linear infinite;
+}
+
+@keyframes sparkleAnim {
+  0% { transform: scale(0); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-100vh) scale(1.2); opacity: 0; }
+}
